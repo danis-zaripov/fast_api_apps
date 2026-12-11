@@ -18,7 +18,6 @@ Docker
 Клонировать репозиторий:
 bash
 git clone https://github.com/danis-zaripov/fast_api_apps.git
-cd YOUR_REPOSITORY
 
 Установить зависимости:
 bash
