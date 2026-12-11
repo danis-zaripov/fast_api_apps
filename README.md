@@ -169,3 +169,92 @@ http://localhost/docs
 Данные хранятся в SQLite-базе данных tasks.db.
 
 Для сохранения данных при перезапуске контейнера используется Docker Volume, подключённый к директории /app/data.
+
+
+9. Примеры использования API
+
+Для проверки работы приложения можно использовать Swagger UI, доступный по адресу http://localhost/docs.
+
+Пример создания задачи
+
+POST /tasks
+
+Запрос:
+
+json
+{
+  "title": "Learn Python",
+  "description": "Study FastAPI",
+  "completed": false
+}
+
+
+Ответ:
+
+json
+{
+  "id": 1,
+  "title": "Learn Python",
+  "description": "Study FastAPI",
+  "completed": false
+}
+
+Пример получения всех задач
+
+GET /tasks
+
+Ответ:
+
+json
+[
+  {
+    "id": 1,
+    "title": "Learn Python",
+    "description": "Study FastAPI",
+    "completed": false
+  }
+]
+
+Пример обновления задачи
+
+PUT /tasks/1
+
+Запрос:
+
+json
+{
+  "title": "Learn FastAPI",
+  "description": "Complete the project",
+  "completed": true
+}
+
+
+Ответ:
+
+json
+{
+  "id": 1,
+  "title": "Learn FastAPI",
+  "description": "Complete the project",
+  "completed": true
+}
+
+Пример удаления задачи
+
+DELETE /tasks/1
+
+Ответ: 204 No Content.
+
+Обработка ошибок
+
+Если задача с указанным ID не существует, API возвращает:
+
+json
+{
+  "detail": "Task not found"
+}
+
+
+HTTP-статус: 404 Not Found.
+
+Все примеры можно выполнить через Swagger UI или с помощью HTTP-клиента.
